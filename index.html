@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boami AI - AI Automation for Ghanaian Businesses</title>
+    <meta name="description" content="Stop wasting time on manual tasks. Boami AI automates your business operations, lead generation, and customer acquisition.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #0066ff;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #0066ff;
+        }
+        
+        .cta-button {
+            background: #0066ff;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #0052cc;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero h1 span {
+            color: #0066ff;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: #0066ff;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            background: #0052cc;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #1a1a1a;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #0066ff;
+            color: #0066ff;
+        }
+        
+        /* Problem Section */
+        .problem {
+            padding: 100px 0;
+            background: #1a1a1a;
+            color: white;
+        }
+        
+        .problem h2 {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .problem-card {
+            padding: 30px;
+            background: #2a2a2a;
+            border-radius: 12px;
+        }
+        
+        .problem-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #ff6b6b;
+        }
+        
+        .problem-card p {
+            color: #ccc;
+        }
+        
+        /* Solution Section */
+        .solution {
+            padding: 100px 0;
+        }
+        
+        .solution h2 {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .solution-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 60px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            padding: 40px;
+            border: 2px solid #f0f0f0;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover {
+            border-color: #0066ff;
+            transform: translateY(-4px);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: #f0f5ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .service-price {
+            font-weight: 600;
+            color: #0066ff;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 0;
+            background: #f8f9ff;
+        }
+        
+        .pricing h2 {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 60px;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .pricing-card.featured {
+            border: 3px solid #0066ff;
+            transform: scale(1.05);
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0066ff;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .pricing-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .price {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        
+        .price span {
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+        }
+        
+        .pricing-description {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .features-list li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+        }
+        
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #0066ff;
+            font-weight: 700;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+            color: white;
+        }
+        
+        .cta h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .btn-white {
+            background: white;
+            color: #0066ff;
+            padding: 18px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        /* Contact Form */
+        .contact {
+            padding: 100px 0;
+        }
+        
+        .contact h2 {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0066ff;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #f0f0f0;
+            color: #666;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .problem h2,
+            .solution h2,
+            .pricing h2,
+            .contact h2,
+            .cta h2 {
+                font-size: 32px;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Boami<span>AI</span></a>
+                <nav class="nav-links">
+                    <a href="#problem">Problem</a>
+                    <a href="#solution">Solution</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <a href="#contact" class="cta-button">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Stop Wasting Time on <span>Manual Tasks</span></h1>
+            <p>We help Ghanaian businesses automate operations, generate leads, and acquire customers using AI. Save 20+ hours per week. Focus on growth.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Book Free Audit</a>
+                <a href="#solution" class="btn-secondary">See How It Works</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="problem" id="problem">
+        <div class="container">
+            <h2>Your Team Is Drowning in Busywork</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>⏰ Manual Data Entry</h3>
+                    <p>Your team spends hours copying data between systems, updating spreadsheets, and managing information that could flow automatically.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>📧 Slow Lead Response</h3>
+                    <p>Leads go cold while waiting for follow-ups. By the time you respond, they've already chosen a competitor.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>📱 Inconsistent Content</h3>
+                    <p>You know you should post on LinkedIn daily, but you're too busy running the business. Your competitors are winning the attention game.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>😫 Overwhelmed Team</h3>
+                    <p>Your best people are stuck doing repetitive tasks instead of high-value work that actually grows the business.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>💸 Wasted Budget</h3>
+                    <p>You're paying salaries for work that AI can do in seconds. That's money that could go to growth.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>🌙 No Work-Life Balance</h3>
+                    <p>You're working nights and weekends just to keep up. The business runs you instead of you running it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="solution" id="solution">
+        <div class="container">
+            <h2>Here's How We Fix It</h2>
+            <p class="solution-subtitle">We don't just sell AI tools. We deliver outcomes. You focus on strategy, we handle the execution.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📝</div>
+                    <h3>Content Agency</h3>
+                    <p>30-90 days of LinkedIn, Twitter, and YouTube content planned, written, and scheduled. Your brand stays visible while you focus on business.</p>
+                    <p class="service-price">Starting at $3,000 setup + $2,000/month</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Cold Outbound Lead Gen</h3>
+                    <p>We build your outbound machine: research prospects, personalize outreach, book qualified calls. You just show up and close.</p>
+                    <p class="service-price">$150-300 per qualified call</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3>Customer Acquisition System</h3>
+                    <p>Full-funnel automation: ads → landing pages → email sequences → AI setters. Scale your customer acquisition without scaling your team.</p>
+                    <p class="service-price">Starting at $3,000 setup + monthly retainer</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Custom Software Development</h3>
+                    <p>Web apps, mobile apps, integrations, automation tools. Built fast, built right. From MVP to enterprise solutions.</p>
+                    <p class="service-price">₵15,000 - ₵80,000 per project</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2>Simple, Transparent Pricing</h2>
+            <p class="pricing-subtitle">Choose the level of support that fits your business. All plans include setup, training, and ongoing optimization.</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">₵13,000<span>/month</span></div>
+                    <p class="pricing-description">Perfect for small businesses ready to automate their first workflow.</p>
+                    <ul class="features-list">
+                        <li>1 workflow automation</li>
+                        <li>Basic chatbot setup</li>
+                        <li>Monthly performance reports</li>
+                        <li>Email support</li>
+                        <li>Setup: ₵6,500 one-time</li>
+                    </ul>
+                    <a href="#contact" class="btn-secondary" style="width: 100%; text-align: center; display: block;">Get Started</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="featured-badge">Most Popular</div>
+                    <h3>Professional</h3>
+                    <div class="price">₵26,000<span>/month</span></div>
+                    <p class="pricing-description">For growing businesses that need multiple automations and dedicated support.</p>
+                    <ul class="features-list">
+                        <li>3 workflow automations</li>
+                        <li>AI content system</li>
+                        <li>Lead scoring & nurturing</li>
+                        <li>Weekly strategy calls</li>
+                        <li>Priority support</li>
+                        <li>Setup: ₵13,000 one-time</li>
+                    </ul>
+                    <a href="#contact" class="btn-primary" style="width: 100%; text-align: center; display: block;">Get Started</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">₵52,000<span>/month</span></div>
+                    <p class="pricing-description">Full AI transformation for businesses ready to scale aggressively.</p>
+                    <ul class="features-list">
+                        <li>Unlimited automations</li>
+                        <li>Custom AI model training</li>
+                        <li>Dedicated account manager</li>
+                        <li>Quarterly strategy reviews</li>
+                        <li>24/7 priority support</li>
+                        <li>Setup: ₵26,000 one-time</li>
+                    </ul>
+                    <a href="#contact" class="btn-secondary" style="width: 100%; text-align: center; display: block;">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Automate Your Business?</h2>
+            <p>Book a free 15-minute audit. We'll identify your biggest time-wasters and show you exactly how to fix them.</p>
+            <a href="#contact" class="btn-white">Book Your Free Audit</a>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Let's Talk</h2>
+            <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="john@company.com">
+                </div>
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="company" placeholder="Acme Inc.">
+                </div>
+                <div class="form-group">
+                    <label for="message">What are you looking to automate?</label>
+                    <textarea id="message" name="message" placeholder="Tell us about your biggest time-waster..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+            <p style="text-align: center; margin-top: 30px; color: #666;">
+                Or email us directly at <a href="mailto:hello@boami.ai" style="color: #0066ff;">hello@boami.ai</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Boami AI. All rights reserved. | Built by Dickson Amenyo</p>
+        </div>
+    </footer>
+</body>
+</html>
